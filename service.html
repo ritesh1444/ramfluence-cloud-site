@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#05060f" />
+  <title>Ramfluence Technologies — Service</title>
+  <meta name="description" content="A dedicated Ramfluence service — features, technology, work, pricing and FAQ." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="cursor" aria-hidden="true"><div class="cursor__ring"></div><div class="cursor__dot"></div></div>
+
+  <div class="atmos" aria-hidden="true">
+    <div class="atmos__aurora atmos__aurora--a"></div>
+    <div class="atmos__aurora atmos__aurora--b"></div>
+    <div class="atmos__aurora atmos__aurora--c"></div>
+    <div class="atmos__grain"></div>
+  </div>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a class="nav__logo" href="index.html" data-magnetic aria-label="Ramfluence home">
+        <span class="nav__mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><use href="#rf-mark"/></svg></span>
+        <span class="nav__name">Ramfluence<span class="nav__tld">.cloud</span></span>
+      </a>
+      <nav class="nav__menu" aria-label="Primary">
+        <a class="nav__link" href="index.html"><span>Home</span></a>
+        <a class="nav__link" href="index.html#services"><span>Services</span></a>
+        <a class="nav__link" href="index.html#work"><span>Work</span></a>
+        <a class="nav__link" href="#pricing"><span>Pricing</span></a>
+      </nav>
+      <div class="nav__cta">
+        <a class="btn btn--ghost" href="index.html" data-magnetic>← All services</a>
+        <a class="btn btn--solid" href="index.html#contact" data-magnetic><span>Book Demo</span><svg viewBox="0 0 16 16" width="15" height="15"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <a class="nav__burger" id="burger" href="index.html" aria-label="Back home"><span></span><span></span></a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO (rendered by JS) -->
+    <section class="svchero" id="svchero"></section>
+
+    <!-- FEATURES -->
+    <section class="svcsec" id="features">
+      <div class="sec__head sec__head--center rise">
+        <span class="sec__kick">What you get</span>
+        <h2 class="sec__title">Everything the job <span class="grad">actually needs.</span></h2>
+      </div>
+      <div class="svc" id="svcFeat"></div>
+    </section>
+
+    <!-- TECHNOLOGY -->
+    <section class="svcsec" id="technology">
+      <div class="sec__head sec__head--center rise">
+        <span class="sec__kick">Technology</span>
+        <h2 class="sec__title">Built on a <span class="grad">modern stack.</span></h2>
+      </div>
+      <div class="stack__grid" id="svcTech" style="max-width:900px"></div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section class="svcsec" id="work">
+      <div class="sec__head rise">
+        <span class="sec__kick">Selected Work</span>
+        <h2 class="sec__title">Recent <span class="grad">launches.</span></h2>
+      </div>
+      <div class="work__grid" id="svcWork"></div>
+    </section>
+
+    <!-- PRICING (static, shared) -->
+    <section class="pricing" id="pricing">
+      <div class="sec__head sec__head--center rise">
+        <span class="sec__kick">Pricing</span>
+        <h2 class="sec__title">Simple, <span class="grad">transparent packages.</span></h2>
+      </div>
+      <div class="tiers rise">
+        <div class="tier">
+          <div class="tier__h"><h3>Starter</h3><p>For focused, single deliverables.</p></div>
+          <div class="tier__price"><b>₹0</b><span>/audit</span></div>
+          <a class="btn btn--glass btn--lg tier__cta" href="index.html#contact">Book free audit</a>
+          <ul class="tier__feats"><li>Discovery &amp; scope call</li><li>One core deliverable</li><li>2 revisions</li><li>Email support</li></ul>
+        </div>
+        <div class="tier tier--pop">
+          <span class="tier__badge">Most popular</span>
+          <div class="tier__h"><h3>Growth</h3><p>For a full, ongoing partnership.</p></div>
+          <div class="tier__price"><b>Custom</b><span>/project</span></div>
+          <a class="btn btn--solid btn--lg tier__cta" href="index.html#contact">Start a project</a>
+          <ul class="tier__feats"><li>End-to-end delivery</li><li>Dedicated team</li><li>Unlimited revisions in-scope</li><li>Analytics &amp; reporting</li><li>Priority support</li></ul>
+        </div>
+        <div class="tier">
+          <div class="tier__h"><h3>Enterprise</h3><p>For scale, security &amp; SLAs.</p></div>
+          <div class="tier__price"><b>Let's talk</b><span>&nbsp;</span></div>
+          <a class="btn btn--glass btn--lg tier__cta" href="index.html#contact">Book a call</a>
+          <ul class="tier__feats"><li>Custom scope &amp; retainer</li><li>Dedicated account manager</li><li>SLA &amp; priority delivery</li><li>Security &amp; compliance</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+      <div class="sec__head sec__head--center rise">
+        <span class="sec__kick">FAQ</span>
+        <h2 class="sec__title">Good <span class="grad">questions.</span></h2>
+      </div>
+      <div class="faq__list rise" id="svcFaq"></div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="contact">
+      <div class="cta__inner rise">
+        <span class="cta__glow" aria-hidden="true"></span>
+        <span class="sec__kick">Let's build</span>
+        <h2 class="cta__title" id="ctaTitle">Ready to start?</h2>
+        <p class="cta__lead">Book a free consult and we'll map out exactly what your project needs.</p>
+        <div class="cta__actions">
+          <a class="btn btn--solid btn--lg" href="index.html#contact" data-magnetic><span>Start a project</span><svg viewBox="0 0 16 16" width="15" height="15"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn btn--glass btn--lg" href="index.html" data-magnetic>Explore all services</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot__bar" style="border:0;margin-top:0">
+      <span>© 2026 Ramfluence Technologies</span>
+      <a class="foot__made" href="index.html" style="color:var(--muted)">← Back to homepage</a>
+      <div class="foot__social">
+        <a href="#" aria-label="X"><svg viewBox="0 0 24 24" width="17" height="17"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="17" height="17"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 014 0v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <linearGradient id="rf-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8bff"/><stop offset="0.5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+    <g id="rf-mark"><path d="M16 2l12 7v14l-12 7L4 23V9z" fill="none" stroke="url(#rf-grad)" stroke-width="1.6"/><path d="M11 22V10h6.2a3.6 3.6 0 010 7.2H12.6M15.4 17.2L19 22" fill="none" stroke="url(#rf-grad)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs></svg>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="js/service.js"></script>
+</body>
+</html>

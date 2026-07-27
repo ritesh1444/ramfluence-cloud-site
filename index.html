@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#05060f" />
+  <title>Ramfluence Technologies — Websites, Apps & Digital Marketing</title>
+  <meta name="description" content="Ramfluence builds websites, mobile apps and digital marketing that grow your brand — plus the official WhatsApp Business API." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Ramfluence Technologies" />
+  <meta property="og:description" content="Websites, apps, digital marketing and the WhatsApp Business API — built by one team." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ============ CUSTOM CURSOR ============ -->
+  <div class="cursor" aria-hidden="true">
+    <div class="cursor__ring"></div>
+    <div class="cursor__dot"></div>
+  </div>
+
+  <!-- ============ BOOT / LOADER ============ -->
+  <div class="boot" id="boot" role="status" aria-live="polite">
+    <div class="boot__grid" aria-hidden="true"></div>
+    <div class="boot__inner">
+      <div class="boot__brand">
+        <span class="boot__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="34" height="34"><use href="#rf-mark"/></svg>
+        </span>
+        <span class="boot__word">RAMFLUENCE</span>
+      </div>
+
+      <ul class="boot__log" id="bootLog"></ul>
+
+      <div class="boot__bar" aria-hidden="true">
+        <div class="boot__fill" id="bootFill"></div>
+      </div>
+      <div class="boot__meta">
+        <span id="bootPct">0%</span>
+        <span class="boot__status" id="bootStatus">System integrity check</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ATMOSPHERE BACKDROP ============ -->
+  <div class="atmos" aria-hidden="true">
+    <div class="atmos__aurora atmos__aurora--a"></div>
+    <div class="atmos__aurora atmos__aurora--b"></div>
+    <div class="atmos__aurora atmos__aurora--c"></div>
+    <div class="atmos__grain"></div>
+  </div>
+
+  <!-- ============ 3D EARTH CANVAS ============ -->
+  <canvas id="scene" class="scene" aria-hidden="true"></canvas>
+  <div class="scene__vignette" aria-hidden="true"></div>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a class="nav__logo" href="#" data-magnetic aria-label="Ramfluence Technologies home">
+        <span class="nav__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28"><use href="#rf-mark"/></svg>
+        </span>
+        <span class="nav__name">Ramfluence<span class="nav__tld">.cloud</span></span>
+      </a>
+
+      <nav class="nav__menu" aria-label="Primary">
+        <div class="nav__item nav__item--has-menu">
+          <button class="nav__link" aria-expanded="false" aria-haspopup="true">Services
+            <svg class="nav__chev" viewBox="0 0 10 6" width="10" height="6"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </button>
+
+          <div class="mega" role="menu">
+            <div class="mega__glow" aria-hidden="true"></div>
+            <a class="mega__card" href="#products" role="menuitem" data-svclink style="--c:#5b8bff">
+              <span class="mega__ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 8h18M6 6h.01M8.4 6h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+              <span class="mega__txt"><b>Website Development</b><i>Custom sites & web apps that convert</i></span>
+            </a>
+            <a class="mega__card" href="#products" role="menuitem" data-svclink style="--c:#22d3ee">
+              <span class="mega__ico"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 18h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+              <span class="mega__txt"><b>App Development</b><i>iOS, Android & cross-platform apps</i></span>
+            </a>
+            <a class="mega__card" href="#products" role="menuitem" data-svclink style="--c:#f472b6">
+              <span class="mega__ico"><svg viewBox="0 0 24 24"><path d="M4 15l5-5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 6h4v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="mega__txt"><b>Digital Marketing</b><i>SEO, social, ads & content that grow</i></span>
+            </a>
+            <a class="mega__card" href="#products" role="menuitem" data-svclink style="--c:#22c55e">
+              <span class="mega__ico"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 00-9 9 9 9 0 001.3 4.7L3 21l4.5-1.2A9 9 0 1012 3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+              <span class="mega__txt"><b>WhatsApp Business API</b><i>Broadcasts, automation & messaging</i></span>
+            </a>
+            <a class="mega__card" href="#products" role="menuitem" data-svclink style="--c:#fbbf24">
+              <span class="mega__ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
+              <span class="mega__txt"><b>Ashaeiynn</b><i>Our own conscious-tech product</i></span>
+            </a>
+          </div>
+        </div>
+
+        <a class="nav__link" href="#work"><span>Work</span></a>
+        <a class="nav__link" href="#industries"><span>Industries</span></a>
+        <a class="nav__link" href="#blog"><span>Blog</span></a>
+        <a class="nav__link" href="#careers"><span>Careers</span></a>
+      </nav>
+
+      <div class="nav__cta">
+        <a class="btn btn--ghost" href="#" data-magnetic>Sign in</a>
+        <a class="btn btn--solid" href="#" data-magnetic>
+          <span>Book Demo</span>
+          <svg viewBox="0 0 16 16" width="15" height="15"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <button class="nav__burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="navsheet"><span></span><span></span></button>
+    </div>
+
+    <!-- mobile menu sheet (filled by JS) -->
+    <div class="sheet" id="navsheet" hidden>
+      <nav class="sheet__links" aria-label="Mobile">
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#cases">Case Studies</a>
+        <a href="#industries">Industries</a>
+        <a href="#process">Process</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#blog">Blog</a>
+        <a href="#careers">Careers</a>
+      </nav>
+      <div class="sheet__label">Services</div>
+      <div class="sheet__grid" id="sheetGrid"></div>
+      <div class="sheet__cta">
+        <a class="btn btn--glass btn--lg" href="#">Sign in</a>
+        <a class="btn btn--solid btn--lg" href="#">Book Demo</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero__inner">
+        <a class="hero__eyebrow" href="#" data-reveal>
+          <span class="hero__pulse" aria-hidden="true"></span>
+          <span>Websites · Apps · Marketing · WhatsApp API</span>
+          <svg viewBox="0 0 16 16" width="13" height="13"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+
+        <h1 class="hero__title" aria-label="Powering the Future of Business Growth">
+          <span class="line">
+            <span class="w"><i>Powering</i></span>
+            <span class="w"><i>the</i></span>
+            <span class="w"><i class="grad">Future</i></span>
+          </span>
+          <span class="line">
+            <span class="w"><i>of</i></span>
+            <span class="w"><i>Business</i></span>
+            <span class="w"><i class="grad">Growth</i></span>
+          </span>
+        </h1>
+
+        <p class="hero__sub" data-reveal>
+          Websites, mobile apps, digital marketing and the WhatsApp Business API —
+          everything your brand needs to launch and grow, built by one team.
+        </p>
+
+        <div class="hero__kw" data-reveal>
+          <span>Website Development</span><span>App Development</span><span>UI/UX Design</span><span>Branding</span><span>Digital Marketing</span><span>AI &amp; Automation</span><span>WhatsApp API</span><span>CRM</span>
+        </div>
+
+        <div class="hero__actions" data-reveal>
+          <a class="btn btn--solid btn--lg" href="#" data-magnetic>
+            <span>Start Free</span>
+            <svg viewBox="0 0 16 16" width="15" height="15"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn--glass btn--lg" href="#" data-magnetic>Book Demo</a>
+          <a class="btn btn--play" href="#" data-magnetic>
+            <span class="btn__play" aria-hidden="true"><svg viewBox="0 0 12 14" width="11" height="12"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg></span>
+            <span>Watch Showreel</span>
+          </a>
+        </div>
+
+        <div class="hero__trust" data-reveal>
+          <span class="hero__trust-label">Trusted infrastructure for</span>
+          <div class="hero__stats">
+            <div class="hero__stat"><b data-count="180">0</b><i>+ countries reached</i></div>
+            <span class="hero__div"></span>
+            <div class="hero__stat"><b data-count="99.99" data-decimals="2">0</b><i>% platform uptime</i></div>
+            <span class="hero__div"></span>
+            <div class="hero__stat"><b data-count="2" data-suffix="B+">0</b><i> messages routed</i></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- floating orbiting glass cards -->
+      <div class="orbits" aria-hidden="true">
+        <div class="chip chip--msg" data-float="1">
+          <span class="chip__ico" style="--c:#22c55e"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 00-9 9 9 9 0 001.3 4.7L3 21l4.5-1.2A9 9 0 1012 3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+          <span class="chip__body"><b>WhatsApp API</b><i>message delivered · 42ms</i></span>
+        </div>
+        <div class="chip chip--ai" data-float="2">
+          <span class="chip__ico" style="--c:#5b8bff"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 8h18M6 6h.01M8.4 6h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+          <span class="chip__body"><b>New Website</b><i>shipped in 18 days</i></span>
+        </div>
+        <div class="chip chip--cloud" data-float="3">
+          <span class="chip__ico" style="--c:#f472b6"><svg viewBox="0 0 24 24"><path d="M4 15l5-5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 6h4v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="chip__body"><b>Ad Campaign</b><i>+218% reach this month</i></span>
+        </div>
+      </div>
+
+      <a class="hero__scroll" href="#platform" aria-label="Scroll to explore">
+        <span>Scroll to explore</span>
+        <span class="hero__mouse" aria-hidden="true"><span></span></span>
+      </a>
+    </section>
+
+    <!-- thin marquee so the first scroll has payoff (full sections land in later milestones) -->
+    <!-- ============ DIGITAL SOLUTIONS ============ -->
+    <section class="dsol" id="solutions">
+      <div class="sec__head sec__head--center rise">
+        <span class="sec__kick">Digital Solutions</span>
+        <h2 class="sec__title">Digital solutions for<br><span class="grad">every business.</span></h2>
+        <p class="sec__lead">From your first website to full AI automation — whatever your business needs to grow, we design, build and run it end to end.</p>
+      </div>
+      <div class="dsol__grid" id="dsolGrid"></div>
+    </section>
+
+    <section class="strip" id="platform" aria-label="Product suite">
+      <div class="strip__head">
+        <span class="strip__kick">Trusted by ambitious teams</span>
+        <h2 class="strip__title">Brands that build with Ramfluence</h2>
+      </div>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__row" id="marqueeRow"></div>
+      </div>
+    </section>
+
+    <!-- ============ OUR SERVICES ============ -->
+    <section class="services" id="services">
+      <div class="sec__head sec__head--center rise">
+        <span class="sec__kick">Our Services</span>
+        <h2 class="sec__title">One partner for your<br><span class="grad">entire digital journey.</span></h2>
+        <p class="sec__lead">Six deeply-integrated practices — so strategy, design, engineering, growth and AI all pull in the same direction.</p>
+      </div>
+      <div class="svc" id="svcGrid"></div>
+    </section>
+
+    <!-- ============ PRODUCTS SHOWCASE ============ -->
+    <section class="products" id="products">
+      <div class="sec__head rise">
+        <span class="sec__kick">A closer look</span>
+        <h2 class="sec__title">Signature capabilities,<br><span class="grad">shipped end to end.</span></h2>
+        <p class="sec__lead">A deeper look at the work that powers brands every day — from pixel-perfect websites to WhatsApp automation and our own products.</p>
+      </div>
+
+      <!-- 1 · Website Development -->
+      <article class="prod rise">
+        <div class="prod__text">
+          <span class="prod__tag" style="--c:#5b8bff">Design &amp; Development</span>
+          <h3>Website <span>Development</span></h3>
+          <p>Custom websites, landing pages and web apps — fast, beautiful and engineered to turn visitors into customers.</p>
+          <ul class="prod__feats">
+            <li>Design → build → launch, in-house</li>
+            <li>Next.js, headless CMS &amp; e-commerce</li>
+            <li>SEO-ready with 100 Lighthouse scores</li>
+          </ul>
+          <a class="link" href="#contact">Start a website <svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <div class="prod__visual">
+          <div class="viz viz--web">
+            <div class="browser">
+              <div class="browser__bar"><span class="browser__dot"></span><span class="browser__dot"></span><span class="browser__dot"></span><span class="browser__url">yourbrand.com</span></div>
+              <div class="browser__body">
+                <div class="browser__hero"></div>
+                <div class="browser__line"></div>
+                <div class="browser__line short"></div>
+                <div class="browser__row"><span class="browser__card"></span><span class="browser__card"></span><span class="browser__card"></span></div>
+              </div>
+            </div>
+            <div class="viz__chip"><b>100</b> Lighthouse · <span class="ok">live</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2 · App Development -->
+      <article class="prod rise">
+        <div class="prod__text">
+          <span class="prod__tag" style="--c:#22d3ee">iOS · Android · Cross-platform</span>
+          <h3>App <span>Development</span></h3>
+          <p>Native-feel mobile apps from prototype to the App Store and Play Store — with the polish users expect and the scale you need.</p>
+          <ul class="prod__feats">
+            <li>React Native &amp; Flutter</li>
+            <li>App Store &amp; Play Store launch</li>
+            <li>Push, payments &amp; analytics built in</li>
+          </ul>
+          <a class="link" href="#contact">Build your app <svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <div class="prod__visual">
+          <div class="viz viz--app">
+            <div class="app">
+              <div class="app__status"><span>9:41</span><span>5G · 100%</span></div>
+              <div class="app__card"></div>
+              <div class="app__grid"><span class="app__tile"></span><span class="app__tile"></span><span class="app__tile"></span><span class="app__tile"></span><span class="app__tile"></span><span class="app__tile"></span><span class="app__tile"></span><span class="app__tile"></span></div>
+              <div class="app__tabs"><span class="app__tab on"></span><span class="app__tab"></span><span class="app__tab"></span><span class="app__tab"></span></div>
+            </div>
+            <div class="viz__chip"><b>4.9</b> ★ · <span class="ok">App Store</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3 · Digital Marketing -->
+      <article class="prod rise">
+        <div class="prod__text">
+          <span class="prod__tag" style="--c:#f472b6">Growth &amp; Performance</span>
+          <h3>Digital <span>Marketing</span></h3>
+          <p>SEO, social, paid ads and content that turn attention into revenue — creative and performance, measured end to end.</p>
+          <ul class="prod__feats">
+            <li>SEO &amp; content engine</li>
+            <li>Meta &amp; Google Ads management</li>
+            <li>Reels, campaigns &amp; ROI reporting</li>
+          </ul>
+          <a class="link" href="#contact">Grow with us <svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <div class="prod__visual">
+          <div class="viz viz--media">
+            <div class="reel reel--3"></div>
+            <div class="reel reel--2"></div>
+            <div class="reel reel--1">
+              <span class="reel__play">▶</span>
+              <span class="reel__stat">+218% reach</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4 · WhatsApp Business API -->
+      <article class="prod rise">
+        <div class="prod__text">
+          <span class="prod__tag" style="--c:#22c55e">Messaging Infrastructure</span>
+          <h3>WhatsApp <span>Business API</span></h3>
+          <p>Official WhatsApp Business API — broadcasts, chatbots and automations with 42&nbsp;ms median delivery and webhooks for everything.</p>
+          <ul class="prod__feats">
+            <li>WhatsApp Cloud API &amp; rich templates</li>
+            <li>Broadcasts, automations &amp; flows</li>
+            <li>99.9% delivery · reply webhooks</li>
+          </ul>
+          <a class="link" href="#developers">Explore the API <svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <div class="prod__visual">
+          <div class="viz viz--api">
+            <div class="phone">
+              <div class="phone__head"><span class="live"></span> Ramfluence Business</div>
+              <div class="phone__chat">
+                <div class="msg in">Hi! Do you ship to Dubai? 🇦🇪</div>
+                <div class="msg out">Yes — 2-day delivery. Shall I place it? <i>✓✓</i></div>
+                <div class="msg in">Yes please</div>
+                <div class="msg out">Order confirmed ✅ <i>✓✓</i></div>
+              </div>
+            </div>
+            <div class="viz__chip"><b>POST</b> /v1/messages <span class="ok">200 OK</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5 · Ashaeiynn -->
+      <article class="prod rise">
+        <div class="prod__text">
+          <span class="prod__tag" style="--c:#fbbf24">Our Product</span>
+          <h3>Ashaeiynn</h3>
+          <p>Our own product — where technology meets intention. Sacred, human-centred digital experiences designed for calm, clarity and connection.</p>
+          <ul class="prod__feats">
+            <li>Mindful, human-first design</li>
+            <li>Guided journeys &amp; rituals</li>
+            <li>Privacy &amp; presence by default</li>
+          </ul>
+          <a class="link" href="#">Enter Ashaeiynn <svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <div class="prod__visual">
+          <div class="viz viz--asha">
+            <div class="mandala">
+              <span class="mandala__ring m1"></span>
+              <span class="mandala__ring m2"></span>
+              <span class="mandala__ring m3"></span>
+              <span class="mandala__core"></span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ INTERACTIVE SHOWCASE ============ -->
+    <section class="showcase" id="showcase">
+      <div class="sec__head sec__head--center rise">
+        <span class="sec__kick">Interactive Showcase</span>
+        <h2 class="sec__title">One team.<br><span class="grad">Every screen.</span></h2>
+        <p class="sec__lead">Websites, apps and brands — crafted pixel by pixel, alive on every device.</p>
+      </div>
+      <div class="stage rise" id="stage">
+        <div class="device device--tablet" data-par="0.4">
+          <div class="tablet"><div class="tablet__ui">
+            <div class="tb__brand"></div>
+            <div class="tb__row"><span class="tb__sw" style="--s:#5b8bff"></span><span class="tb__sw" style="--s:#8b5cf6"></span><span class="tb__sw" style="--s:#22d3ee"></span><span class="tb__sw" style="--s:#f472b6"></span></div>
+            <div class="tb__logo">R</div>
+            <div class="tb__lines"><span></span><span></span></div>
+          </div></div>
+        </div>
+
+        <div class="device device--mac" data-par="0.15">
+          <div class="mac__screen">
+            <div class="mac__bar"><span></span><span></span><span></span></div>
+            <div class="mac__view">
+              <div class="site" id="macScroll">
+                <div class="site__nav"><span class="site__logo"></span><span class="site__l"></span><span class="site__l"></span><span class="site__l"></span></div>
+                <div class="site__hero"><div class="site__h1"></div><div class="site__h1 short"></div><div class="site__ctas"><span></span><span class="ghost"></span></div><div class="site__orb"></div></div>
+                <div class="site__row"><i></i><i></i><i></i></div>
+                <div class="site__band"></div>
+                <div class="site__row"><i></i><i></i></div>
+                <div class="site__grid"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="site__band site__band--alt"></div>
+                <div class="site__row"><i></i><i></i><i></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="mac__hinge"><span></span></div>
+        </div>
+
+        <div class="device device--phone" data-par="0.6">
+          <div class="iphone">
+            <div class="iphone__notch"></div>
+            <div class="iphone__ui">
+              <div class="ip__status"><span>9:41</span><span>5G ·  100%</span></div>
+              <div class="ip__hero"><b>+218%</b><i>campaign reach</i></div>
+              <div class="ip__bars"><span style="--h:38%"></span><span style="--h:56%"></span><span style="--h:48%"></span><span style="--h:72%"></span><span style="--h:64%"></span><span style="--h:92%"></span></div>
+              <div class="ip__row"><span class="ip__av"></span><span class="ip__t"></span></div>
+              <div class="ip__row"><span class="ip__av a2"></span><span class="ip__t"></span></div>
+              <div class="ip__tabs"><span class="on"></span><span></span><span></span><span></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURED WORK ============ -->
+    <section class="work" id="work">
+      <div class="sec__head rise">
+        <span class="sec__kick">Featured Work</span>
+        <h2 class="sec__title">Selected projects,<br><span class="grad">built to perform.</span></h2>
+        <p class="sec__lead">A snapshot of recent launches across web, apps, branding, marketing and AI.</p>
+      </div>
+      <div class="work__filters rise" id="workFilters"></div>
+      <div class="work__grid" id="workGrid"></div>
+    </section>
+
+    <!-- ============ CASE STUDIES ============ -->
+    <section class="cases" id="cases">
+      <div class="sec__head rise">
+        <span class="sec__kick">Case Studies</span>
+        <h2 class="sec__title">Real problems,<br><span class="grad">measurable results.</span></h2>
+        <p class="sec__lead">Every engagement is a story — here's how the outcomes were built.</p>
+      </div>
+      <div class="cases__wrap rise">
+        <div class="cases__tabs" id="caseTabs" role="tablist"></div>
+        <div class="cases__panel" id="casePanel"></div>
+      </div>
+    </section>
+
+    <!-- ============ INDUSTRIES ============ -->
+    <section class="inds" id="industries">
+      <div class="sec__head sec__head--center rise">
+        <span class="sec__kick">Industries</span>
+        <h2 class="sec__title">Built for how <span class="grad">your world works.</span></h2>
+        <p class="sec__lead">Deep experience across the industries we serve — we speak your language from day one.</p>
+      </div>
+      <div class="inds__grid" id="indGrid"></div>
+    </section>
+
+    <!-- ============ TECH STACK ============ -->
+    <section class="stack" id="stack">
+      <div class="sec__head sec__head--center rise">
+        <span class="sec__kick">Tech Stack</span>
+        <h2 class="sec__title">Modern tools.<br><span class="grad">Production-grade.</span></h2>
+        <p class="sec__lead">We build on the same technologies that power the world's best products.</p>
+      </div>
+      <div class="stack__grid" id="stackGrid"></div>
+    </section>
+
+    <!-- ============ OUR PROCESS ============ -->
+    <section class="proc" id="process">
+      <div class="sec__head rise">
+        <span class="sec__kick">Our Process</span>
+        <h2 class="sec__title">A clear path<br><span class="grad">from idea to impact.</span></h2>
+        <p class="sec__lead">Nine steps, fully transparent — you always know exactly where your project stands.</p>
+      </div>
+      <div class="proc__track" id="procTrack"></div>
+    </section>
+
+    <!-- ============ WHY RAMFLUENCE ============ -->
+    <section class="why" id="why">
+      <div class="sec__head sec__head--center rise">
+        <span class="sec__kick">Why Ramfluence</span>
+        <h2 class="sec__title">We don't just deliver.<br><span class="grad">We transform.</span></h2>
+        <p class="sec__lead">The shift our partners see after working with us — not features, outcomes.</p>
+      </div>
+      <div class="why__wrap rise">
+        <div class="why__col">
+          <span class="why__tag">Before</span>
+          <ul class="why__list">
+            <li>Scattered tools &amp; agencies</li>
+            <li>Slow, generic website</li>
+            <li>No real app presence</li>
+            <li>Ad spend with no ROI clarity</li>
+            <li>Manual, missed follow-ups</li>
+          </ul>
+        </div>
+        <div class="why__arrow" aria-hidden="true">
+          <svg viewBox="0 0 44 24" width="44" height="24"><path d="M2 12h36M30 4l8 8-8 8" fill="none" stroke="url(#rf-grad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="why__col why__col--after">
+          <span class="why__tag why__tag--on">After</span>
+          <ul class="why__list why__list--on">
+            <li>One integrated partner</li>
+            <li>Fast, converting site · 100 Lighthouse</li>
+            <li>Native iOS &amp; Android apps</li>
+            <li>Marketing with tracked ROAS</li>
+            <li>WhatsApp automation, 24/7</li>
+          </ul>
+          <div class="why__graph" aria-hidden="true"><span style="--h:24%"></span><span style="--h:36%"></span><span style="--h:32%"></span><span style="--h:50%"></span><span style="--h:62%"></span><span style="--h:74%"></span><span style="--h:88%"></span><span style="--h:100%"></span></div>
+        </div>
+      </div>
+      <div class="why__stats rise">
+        <div class="why__stat"><b data-count="3.4" data-decimals="1" data-suffix="x">0</b><i>average revenue growth</i></div>
+        <div class="why__stat"><b data-count="62" data-suffix="%">0</b><i>lower cost per lead</i></div>
+        <div class="why__stat"><b data-count="4.3" data-decimals="1" data-suffix="x">0</b><i>return on ad spend</i></div>
+        <div class="why__stat"><b data-count="18">0</b><i>day average launch</i></div>
+      </div>
+    </section>
+
+    <!-- ============ CLIENT SUCCESS ============ -->
+    <section class="success" id="success">
+      <div class="sec__head sec__head--center rise">
+        <span class="sec__kick">Client Success</span>
+        <h2 class="sec__title">Numbers that <span class="grad">speak for themselves.</span></h2>
+      </div>
+      <div class="success__grid rise">
+        <div class="success__stat"><b data-count="240" data-suffix="+">0</b><i>Projects completed</i></div>
+        <div class="success__stat"><b data-count="98" data-suffix="%">0</b><i>Client satisfaction</i></div>
+        <div class="success__stat"><b data-count="20" data-suffix="+">0</b><i>Countries served</i></div>
+        <div class="success__stat"><b data-count="24" data-suffix="/7">0</b><i>Support &amp; monitoring</i></div>
+      </div>
+    </section>
+
+    <!-- ============ DASHBOARD PREVIEW ============ -->
+    <section class="dash" id="dashboard">
+      <div class="sec__head sec__head--center rise">
+        <span class="sec__kick">One Console</span>
+        <h2 class="sec__title">Run the entire business<br><span class="grad">from a single screen.</span></h2>
+      </div>
+
+      <div class="laptop rise">
+        <div class="laptop__screen">
+          <div class="ui">
+            <aside class="ui__side">
+              <div class="ui__logo"><svg viewBox="0 0 32 32" width="20" height="20"><use href="#rf-mark"/></svg></div>
+              <span class="ui__nav is-active"></span><span class="ui__nav"></span><span class="ui__nav"></span><span class="ui__nav"></span><span class="ui__nav"></span>
+            </aside>
+            <div class="ui__main">
+              <div class="ui__bar">
+                <div class="ui__crumb">Overview</div>
+                <div class="ui__me"></div>
+              </div>
+              <div class="ui__kpis">
+                <div class="kpi"><i>Revenue</i><b>₹<span data-count="24.8" data-decimals="1">0</span>L</b><em class="up">▲ 18%</em></div>
+                <div class="kpi"><i>Conversations</i><b><span data-count="18420">0</span></b><em class="up">▲ 12%</em></div>
+                <div class="kpi"><i>Delivery rate</i><b><span data-count="99" data-decimals="0">0</span>%</b><em class="up">▲ 4%</em></div>
+                <div class="kpi"><i>Campaigns</i><b><span data-count="12">0</span></b><em>live</em></div>
+              </div>
+              <div class="ui__grid">
+                <div class="card card--chart">
+                  <div class="card__h"><b>Messages routed</b><span>Last 14 days</span></div>
+                  <svg class="chart" viewBox="0 0 520 180" preserveAspectRatio="none">
+                    <defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b8bff" stop-opacity=".5"/><stop offset="1" stop-color="#5b8bff" stop-opacity="0"/></linearGradient></defs>
+                    <path class="chart__area" d="" fill="url(#area)"/>
+                    <path class="chart__line" d="" fill="none" stroke="url(#rf-grad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="card card--chat">
+                  <div class="card__h"><b>WhatsApp</b><span class="live"></span></div>
+                  <div class="chatrow"><span class="av a1"></span><span class="chatrow__t"><i>Priya S.</i><em>Payment done ✅</em></span><span class="chatrow__n">2m</span></div>
+                  <div class="chatrow"><span class="av a2"></span><span class="chatrow__t"><i>Ahmed K.</i><em>Need invoice</em></span><span class="chatrow__n">5m</span></div>
+                  <div class="chatrow"><span class="av a3"></span><span class="chatrow__t"><i>Meera R.</i><em>Booked demo 📅</em></span><span class="chatrow__n">9m</span></div>
+                  <div class="ai-assist"><span class="spark"></span> 3 new leads captured today</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="laptop__base"><span></span></div>
+      </div>
+    </section>
+
+    <!-- ============ GLOBAL PRESENCE ============ -->
+    <section class="presence" id="presence">
+      <div class="sec__head sec__head--center rise">
+        <span class="sec__kick">Global Presence</span>
+        <h2 class="sec__title">Local partners.<br><span class="grad">Worldwide reach.</span></h2>
+        <p class="sec__lead">Teams and clients across four continents — always a timezone away, never out of reach.</p>
+      </div>
+      <div class="map rise">
+        <svg class="map__svg" viewBox="0 0 1000 460" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <defs><radialGradient id="mapGlow" cx="50%" cy="42%" r="62%"><stop offset="0" stop-color="#141d44"/><stop offset="1" stop-color="transparent"/></radialGradient></defs>
+          <rect width="1000" height="460" fill="url(#mapGlow)" opacity="0.55"/>
+          <g class="map__grid" id="mapGrid" stroke="rgba(120,150,255,.10)" stroke-width="1" fill="none"></g>
+          <g class="map__arcs" id="mapArcs" fill="none"></g>
+          <g class="map__dots" id="mapDots"></g>
+        </svg>
+        <div class="map__markers" id="mapMarkers"></div>
+      </div>
+      <div class="map__stats rise">
+        <div class="why__stat"><b data-count="20" data-suffix="+">0</b><i>countries served</i></div>
+        <div class="why__stat"><b data-count="4">0</b><i>continents</i></div>
+        <div class="why__stat"><b data-count="240" data-suffix="+">0</b><i>projects delivered</i></div>
+        <div class="why__stat"><b data-count="24" data-suffix="/7">0</b><i>support coverage</i></div>
+      </div>
+    </section>
+
+    <!-- ============ PRICING ============ -->
+    <section class="pricing" id="pricing">
+      <div class="sec__head sec__head--center rise">
+        <span class="sec__kick">Pricing</span>
+        <h2 class="sec__title">Start free.<br><span class="grad">Scale without surprises.</span></h2>
+        <div class="toggle" id="billToggle" role="group" aria-label="Billing period">
+          <button class="toggle__opt is-active" data-bill="monthly">Monthly</button>
+          <button class="toggle__opt" data-bill="annual">Annual <span class="toggle__save">−20%</span></button>
+          <span class="toggle__thumb" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="tiers rise">
+        <div class="tier">
+          <div class="tier__h"><h3>Starter</h3><p>For small businesses getting online.</p></div>
+          <div class="tier__price"><b>₹0</b><span>/audit</span></div>
+          <a class="btn btn--glass btn--lg tier__cta" href="#contact">Book free audit</a>
+          <ul class="tier__feats">
+            <li>Free website &amp; brand audit</li>
+            <li>1-page landing site build</li>
+            <li>WhatsApp API setup</li>
+            <li>Email support</li>
+          </ul>
+        </div>
+
+        <div class="tier tier--pop">
+          <span class="tier__badge">Most popular</span>
+          <div class="tier__h"><h3>Growth</h3><p>For brands ready to scale online.</p></div>
+          <div class="tier__price"><b data-monthly="₹49,999" data-annual="₹39,999">₹49,999</b><span>/mo</span></div>
+          <a class="btn btn--solid btn--lg tier__cta" href="#contact">Start a project</a>
+          <ul class="tier__feats">
+            <li>Website + mobile app</li>
+            <li>Full digital marketing</li>
+            <li>WhatsApp automation &amp; broadcasts</li>
+            <li>Monthly performance reports</li>
+            <li>Priority delivery &amp; support</li>
+          </ul>
+        </div>
+
+        <div class="tier">
+          <div class="tier__h"><h3>Enterprise</h3><p>For ambitious, custom builds.</p></div>
+          <div class="tier__price"><b>Custom</b><span>let's talk</span></div>
+          <a class="btn btn--glass btn--lg tier__cta" href="#contact">Book a call</a>
+          <ul class="tier__feats">
+            <li>Custom web &amp; app builds</li>
+            <li>Dedicated project team</li>
+            <li>Ongoing growth retainer</li>
+            <li>SLA &amp; priority delivery</li>
+            <li>Dedicated account manager</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DEVELOPERS ============ -->
+    <section class="dev" id="developers">
+      <div class="dev__grid">
+        <div class="dev__text rise">
+          <span class="sec__kick">Developers</span>
+          <h2 class="sec__title">Ship in minutes,<br><span class="grad">not sprints.</span></h2>
+          <p class="sec__lead">Clean REST APIs, typed SDKs and webhooks for every event. Send your first WhatsApp message with a single call.</p>
+          <ul class="dev__list">
+            <li><b>SDKs</b> — Node, Python, PHP, Go</li>
+            <li><b>Webhooks</b> — delivery, replies &amp; status</li>
+            <li><b>99.99%</b> uptime · versioned &amp; backward-compatible</li>
+          </ul>
+          <a class="btn btn--glass btn--lg" href="#">Read the docs</a>
+        </div>
+
+        <div class="code rise">
+          <div class="code__bar">
+            <div class="code__tabs" id="codeTabs">
+              <button class="code__tab is-active" data-lang="curl">cURL</button>
+              <button class="code__tab" data-lang="node">Node.js</button>
+              <button class="code__tab" data-lang="python">Python</button>
+            </div>
+            <button class="code__copy" id="codeCopy" aria-label="Copy code">
+              <svg viewBox="0 0 24 24" width="15" height="15"><rect x="9" y="9" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 01-2-2V5a2 2 0 012-2h8a2 2 0 012 2v1" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+              <span>Copy</span>
+            </button>
+          </div>
+          <pre class="code__body"><code id="codeBlock"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============ -->
+    <section class="quotes" id="quotes">
+      <div class="sec__head sec__head--center rise">
+        <span class="sec__kick">Loved by builders</span>
+        <h2 class="sec__title">Teams ship faster on Ramfluence.</h2>
+      </div>
+      <div class="quotes__track">
+        <div class="quotes__row" id="quotesA"></div>
+      </div>
+      <div class="quotes__track">
+        <div class="quotes__row quotes__row--rev" id="quotesB"></div>
+      </div>
+    </section>
+
+    <!-- ============ AWARDS ============ -->
+    <section class="awards" id="awards">
+      <div class="sec__head sec__head--center rise">
+        <span class="sec__kick">Awards &amp; Recognition</span>
+        <h2 class="sec__title">Recognised for <span class="grad">craft &amp; results.</span></h2>
+      </div>
+      <div class="awards__grid" id="awardGrid"></div>
+    </section>
+
+    <!-- ============ TEAM ============ -->
+    <section class="team" id="team">
+      <div class="sec__head sec__head--center rise">
+        <span class="sec__kick">Our Team</span>
+        <h2 class="sec__title">The people behind <span class="grad">the pixels.</span></h2>
+        <p class="sec__lead">A senior, multidisciplinary team — design, engineering, growth and AI under one roof.</p>
+      </div>
+      <div class="team__grid" id="teamGrid"></div>
+    </section>
+
+    <!-- ============ BLOG ============ -->
+    <section class="blog" id="blog">
+      <div class="sec__head rise">
+        <span class="sec__kick">Insights</span>
+        <h2 class="sec__title">Ideas worth <span class="grad">building on.</span></h2>
+        <p class="sec__lead">Field notes on technology, AI, marketing and building brands that last.</p>
+      </div>
+      <div class="blog__grid" id="blogGrid"></div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="faq" id="faq">
+      <div class="sec__head sec__head--center rise">
+        <span class="sec__kick">FAQ</span>
+        <h2 class="sec__title">Questions, <span class="grad">answered.</span></h2>
+      </div>
+      <div class="faq__list rise" id="faqList"></div>
+    </section>
+
+    <!-- ============ CAREERS ============ -->
+    <section class="careers" id="careers">
+      <div class="careers__inner rise">
+        <div class="careers__head">
+          <span class="sec__kick">Careers</span>
+          <h2 class="sec__title">Build the future<br><span class="grad">with us.</span></h2>
+          <p class="sec__lead">A remote-first team that ships fast and cares deeply about craft. Come build with us.</p>
+          <a class="btn btn--glass btn--lg" href="#careers" data-magnetic>See all roles</a>
+        </div>
+        <div class="careers__roles" id="roleList"></div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT / CTA ============ -->
+    <section class="contact2" id="contact">
+      <div class="contact2__glow" aria-hidden="true"></div>
+      <div class="contact2__grid">
+        <div class="contact2__intro rise">
+          <span class="sec__kick">Let's build</span>
+          <h2 class="cta__title">Start your<br><span class="grad">next project.</span></h2>
+          <p class="cta__lead">Tell us what you're building — we'll get back within a day with a clear plan and next steps.</p>
+          <ul class="contact2__info">
+            <li><span class="c2ico"><svg viewBox="0 0 24 24" width="16" height="16"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><b>Email</b><a href="#">hello@ramfluence.cloud</a></li>
+            <li><span class="c2ico"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a1 1 0 01-1 1A16 16 0 014 5a1 1 0 011-1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><b>WhatsApp</b><a href="#">+91 98xxx xx000</a></li>
+            <li><span class="c2ico"><svg viewBox="0 0 24 24" width="16" height="16"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><b>Response</b><span>within 24 hours</span></li>
+          </ul>
+          <div class="contact2__offices">
+            <span class="office"><span class="live"></span> Mumbai</span>
+            <span class="office">Dubai</span>
+            <span class="office">Singapore</span>
+            <span class="office">London</span>
+          </div>
+        </div>
+
+        <form class="contact2__form rise" id="contactForm" novalidate>
+          <div class="field"><label for="cf-name">Name</label><input id="cf-name" type="text" name="name" placeholder="Your name" required /></div>
+          <div class="field"><label for="cf-email">Email</label><input id="cf-email" type="email" name="email" placeholder="you@company.com" required /></div>
+          <div class="field"><label for="cf-service">Service</label>
+            <div class="select">
+              <select id="cf-service" name="service">
+                <option>Website Development</option><option>App Development</option><option>UI/UX Design</option><option>Branding</option><option>Digital Marketing</option><option>AI &amp; Automation</option><option>WhatsApp Business API</option>
+              </select>
+              <svg viewBox="0 0 10 6" width="11" height="7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+          <div class="field"><label for="cf-msg">Project details</label><textarea id="cf-msg" name="message" rows="4" placeholder="Tell us about your project…"></textarea></div>
+          <button type="submit" class="btn btn--solid btn--lg contact2__submit"><span>Send message</span><svg viewBox="0 0 16 16" width="15" height="15"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <p class="contact2__ok" id="contactOk" hidden>Thanks — we've got it. We'll reply within a day ✦</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="foot" id="company">
+    <div class="foot__top">
+      <div class="foot__brand">
+        <a class="nav__logo" href="#" data-magnetic>
+          <span class="nav__mark"><svg viewBox="0 0 32 32" width="28" height="28"><use href="#rf-mark"/></svg></span>
+          <span class="nav__name">Ramfluence<span class="nav__tld">.cloud</span></span>
+        </a>
+        <p>Powering the future of AI, business communication, automation and digital innovation.</p>
+        <form class="foot__news" id="newsForm">
+          <input type="email" placeholder="you@company.com" aria-label="Email" required />
+          <button type="submit" aria-label="Subscribe"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </form>
+        <span class="foot__msg" id="newsMsg" hidden>Thanks — you're on the list ✦</span>
+      </div>
+      <nav class="foot__cols" id="footCols" aria-label="Footer"></nav>
+    </div>
+    <div class="foot__bar">
+      <span>© 2026 Ramfluence Technologies. All rights reserved.</span>
+      <span class="foot__made">Crafted with intention in India 🇮🇳</span>
+      <div class="foot__social">
+        <a href="#" aria-label="X"><svg viewBox="0 0 24 24" width="17" height="17"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="17" height="17"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 014 0v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>
+        <a href="#" aria-label="GitHub"><svg viewBox="0 0 24 24" width="17" height="17"><path d="M9 19c-4 1.5-4-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 00-1.3-3.2 4.2 4.2 0 00-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 00-6 0C6.3 2.7 5.3 3 5.3 3a4.2 4.2 0 00-.1 3.2A4.6 4.6 0 004 9.4c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ SVG DEFS ============ -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="rf-grad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#5b8bff"/>
+        <stop offset="0.5" stop-color="#8b5cf6"/>
+        <stop offset="1" stop-color="#22d3ee"/>
+      </linearGradient>
+      <g id="rf-mark">
+        <path d="M16 2l12 7v14l-12 7L4 23V9z" fill="none" stroke="url(#rf-grad)" stroke-width="1.6"/>
+        <path d="M11 22V10h6.2a3.6 3.6 0 010 7.2H12.6M15.4 17.2L19 22" fill="none" stroke="url(#rf-grad)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- ============ SCRIPTS ============ -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
