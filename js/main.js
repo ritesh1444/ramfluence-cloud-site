@@ -16,6 +16,29 @@
 
   if (hasGSAP && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
 
+  // ---- CMS content: defaults overridden by saved data (window.RF_CONTENT from data/content.js) ----
+  const RD = window.RF_DEFAULTS || {};
+  const RC = Object.assign({}, RD, window.RF_CONTENT || {});
+  const S = Object.assign({}, RD.settings || {}, (window.RF_CONTENT || {}).settings || {});
+
+  (function applySettings() {
+    const el1 = (s) => document.querySelector(s);
+    const put = (s, t) => { const e = el1(s); if (e && t != null) e.textContent = t; };
+    put(".hero__sub", S.heroSub);
+    put(".foot__brand > p", S.footerTagline);
+    if (Array.isArray(S.stats)) [...document.querySelectorAll(".hero__stat")].forEach((st, i) => {
+      const s = S.stats[i]; if (!s) return;
+      const b = st.querySelector("b"), lab = st.querySelector("i");
+      if (b) { b.setAttribute("data-count", s.count); b.setAttribute("data-decimals", String(s.decimals || 0)); s.suffix ? b.setAttribute("data-suffix", s.suffix) : b.removeAttribute("data-suffix"); b.removeAttribute("data-done"); b.textContent = "0"; }
+      if (lab && s.label != null) lab.textContent = s.label;
+    });
+    const links = [...document.querySelectorAll(".contact2__info a")];
+    if (links[0] && S.contactEmail) links[0].textContent = S.contactEmail;
+    if (links[1] && S.contactPhone) links[1].textContent = S.contactPhone;
+    if (Array.isArray(S.offices)) { const off = el1(".contact2__offices"); if (off) off.innerHTML = S.offices.map((o, i) => `<span class="office">${i === 0 ? '<span class="live"></span> ' : ""}${o}</span>`).join(""); }
+    if (S.social) { const map = { X: S.social.x, LinkedIn: S.social.linkedin, GitHub: S.social.github }; [...document.querySelectorAll(".foot__social a")].forEach((a) => { const k = a.getAttribute("aria-label"); if (map[k]) a.setAttribute("href", map[k]); }); }
+  })();
+
   /* ========================================================
      0 · MARQUEE + product data
      ======================================================== */
@@ -716,21 +739,12 @@ rf.messages.<span class="tok-fn">send</span>(
   (function quotes() {
     const a = $("#quotesA"), b = $("#quotesB");
     if (!a || !b) return;
-    const Q = [
-      ["Ramfluence rebuilt our website and app — signups doubled in two months.", "Ananya Iyer", "COO, Zaffron Retail", "#5b8bff"],
-      ["Our WhatsApp API went live in a weekend. Response time went from hours to seconds.", "Rahul Mehta", "CTO, PayGlide", "#22c55e"],
-      ["Their marketing team took our ROAS from 1.8x to 4.3x in a single quarter.", "Sofia Almeida", "VP Growth, Nimbus", "#f472b6"],
-      ["Website, app and campaigns from one team meant we launched 3x faster.", "David Okafor", "Founder, Kola", "#22d3ee"],
-      ["The new site is fast and gorgeous — our bounce rate fell by half.", "Meera Nair", "Head of Brand, Trellis", "#8b5cf6"],
-      ["They shipped our iOS and Android apps on time, pixel-perfect to the design.", "Kenji Tanaka", "Product Lead, Sora Labs", "#60a5fa"],
-      ["WhatsApp broadcasts now drive 30% of our monthly revenue. Game-changer.", "Fatima Zahra", "Marketing Director, Bloom", "#fbbf24"],
-      ["From branding to launch, Ramfluence felt like our own in-house team.", "Arjun Rao", "Founder, Lumen", "#a78bfa"],
-    ];
+    const Q = RC.testimonials || RD.testimonials || [];
     const card = (q) => {
-      const initials = q[1].split(" ").map((w) => w[0]).slice(0, 2).join("");
-      return `<figure class="qcard"><p>“${q[0]}”</p><figcaption class="qcard__by"><span class="qcard__av" style="background:linear-gradient(140deg,${q[3]},#8b5cf6)">${initials}</span><span><b>${q[1]}</b><span>${q[2]}</span></span></figcaption></figure>`;
+      const initials = (q.name || "").split(" ").map((w) => w[0]).slice(0, 2).join("");
+      return `<figure class="qcard"><p>“${q.quote}”</p><figcaption class="qcard__by"><span class="qcard__av" style="background:linear-gradient(140deg,${q.color || "#5b8bff"},#8b5cf6)">${initials}</span><span><b>${q.name}</b><span>${q.role}</span></span></figcaption></figure>`;
     };
-    const h1 = Q.slice(0, 4), h2 = Q.slice(4);
+    const half = Math.ceil(Q.length / 2), h1 = Q.slice(0, half), h2 = Q.slice(half);
     a.innerHTML = [...h1, ...h1].map(card).join("");
     b.innerHTML = [...h2, ...h2].map(card).join("");
   })();
@@ -752,7 +766,12 @@ rf.messages.<span class="tok-fn">send</span>(
       ).join("");
     }
     const f = $("#newsForm");
-    f && f.addEventListener("submit", (e) => { e.preventDefault(); f.reset(); const m = $("#newsMsg"); if (m) m.hidden = false; });
+    f && f.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = (f.querySelector("input") || {}).value || "";
+      fetch("contact.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: "newsletter", email }) }).catch(() => {});
+      f.reset(); const m = $("#newsMsg"); if (m) m.hidden = false;
+    });
 
     // stop placeholder "#" links from jumping to top
     $$('a[href="#"]').forEach((a) => a.addEventListener("click", (e) => e.preventDefault()));
@@ -811,26 +830,15 @@ rf.messages.<span class="tok-fn">send</span>(
     const set = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; return el; };
 
     /* ---- OUR SERVICES ---- */
-    const SERVICES = [
-      ["Website Development", "Sites & web apps engineered to convert.", ["Business Websites", "Corporate", "Landing Pages", "E-Commerce", "CMS", "Custom Dev"], "#5b8bff", "web", "website-development"],
-      ["Mobile App Development", "Native-feel apps for every platform.", ["Android", "iOS", "Flutter", "React Native", "Enterprise Apps"], "#22d3ee", "app", "app-development"],
-      ["UI/UX Design", "Interfaces users love, backed by research.", ["Web UI", "Mobile UI", "SaaS UI", "Dashboards", "Wireframes", "Prototypes"], "#a78bfa", "design", "ui-ux"],
-      ["Branding", "Identities that stick and scale.", ["Logo Design", "Brand Identity", "Packaging", "Social Branding", "Creative Direction"], "#f472b6", "brand", "branding"],
-      ["Digital Marketing", "Growth you can measure.", ["SEO", "Meta Ads", "Google Ads", "Performance", "Social Media", "Content"], "#22c55e", "trend", "digital-marketing"],
-      ["AI & Automation", "Put the busywork on autopilot.", ["AI Agents", "WhatsApp API", "CRM", "Automation", "Chatbots", "Voice AI"], "#fbbf24", "ai", "ai"],
-    ];
-    set("svcGrid", SERVICES.map((s) => `<a class="svc__card" href="service.html#${s[5]}" data-tilt style="--c:${s[3]}"><span class="svc__ico">${svg(G[s[4]])}</span><h3>${s[0]}</h3><p>${s[1]}</p><div class="svc__list">${s[2].map((x) => `<span>${x}</span>`).join("")}</div></a>`).join(""));
+    const SERVICES = RC.services || RD.services || [];
+    set("svcGrid", SERVICES.map((s) => `<a class="svc__card" href="service.html#${s.slug}" data-tilt style="--c:${s.color}"><span class="svc__ico">${svg(G[s.icon] || G.web)}</span><h3>${s.title}</h3><p>${s.desc}</p><div class="svc__list">${(s.subs || []).map((x) => `<span>${x}</span>`).join("")}</div></a>`).join(""));
 
     /* ---- FEATURED WORK ---- */
     const CATS = ["All", "Websites", "Apps", "Branding", "Marketing", "AI"];
     const GRAD = ["linear-gradient(140deg,#5b8bff,#8b5cf6)", "linear-gradient(140deg,#22d3ee,#5b8bff)", "linear-gradient(140deg,#f472b6,#8b5cf6)", "linear-gradient(140deg,#22c55e,#38bdf8)", "linear-gradient(140deg,#8b5cf6,#3550aa)", "linear-gradient(140deg,#fbbf24,#f472b6)", "linear-gradient(140deg,#60a5fa,#22d3ee)", "linear-gradient(140deg,#a78bfa,#5b8bff)", "linear-gradient(140deg,#38bdf8,#22c55e)"];
-    const WORK = [
-      ["Aurora Retail", "Websites", "E-commerce flagship"], ["PayGlide", "Apps", "Fintech mobile app"], ["Zaffron", "Branding", "Full brand identity"],
-      ["Nimbus", "Marketing", "Growth campaign"], ["Trellis", "Websites", "SaaS marketing site"], ["Bloom", "AI", "WhatsApp automation"],
-      ["Kola", "Apps", "Marketplace app"], ["Lumen", "Branding", "Rebrand & guidelines"], ["Sora Labs", "Marketing", "SEO + paid growth"],
-    ];
+    const WORK = RC.work || RD.work || [];
     set("workFilters", CATS.map((c, i) => `<button class="work__filter${i === 0 ? " is-active" : ""}" data-cat="${c}">${c}</button>`).join(""));
-    set("workGrid", WORK.map((w, i) => `<a class="work__card" href="#cases" data-cat="${w[1]}"><span class="work__thumb" style="--g:${GRAD[i % GRAD.length]}"></span><span class="work__cat">${w[1]}</span><span class="work__go">${svg(G.arr)}</span><span class="work__meta"><b>${w[0]}</b><i>${w[2]}</i></span></a>`).join(""));
+    set("workGrid", WORK.map((w, i) => `<a class="work__card" href="#cases" data-cat="${w.category}"><span class="work__thumb" style="--g:${w.image ? `url('${w.image}') center/cover` : GRAD[i % GRAD.length]}"></span><span class="work__cat">${w.category}</span><span class="work__go">${svg(G.arr)}</span><span class="work__meta"><b>${w.title}</b><i>${w.subtitle || ""}</i></span></a>`).join(""));
     const filters = $$(".work__filter"), cards = $$(".work__card");
     filters.forEach((f) => f.addEventListener("click", () => {
       filters.forEach((x) => x.classList.toggle("is-active", x === f));
@@ -898,32 +906,17 @@ rf.messages.<span class="tok-fn">send</span>(
     set("procTrack", PROCESS.map((p, i) => `<div class="proc__step"><div class="proc__num">${String(i + 1).padStart(2, "0")}</div><div class="proc__body"><b>${p[0]}</b><p>${p[1]}</p></div></div>`).join(""));
 
     /* ---- TEAM ---- */
-    const TEAM = [
-      ["Riya Sharma", "Founder & Creative Director", ["Strategy", "Brand"], "#f472b6"],
-      ["Arjun Verma", "Head of Engineering", ["Web", "Apps", "Cloud"], "#5b8bff"],
-      ["Neha Kapoor", "Design Lead", ["UI/UX", "Motion"], "#a78bfa"],
-      ["Sameer Khan", "Growth Lead", ["Ads", "SEO", "AI"], "#22c55e"],
-    ];
-    const initials = (n) => n.split(" ").map((w) => w[0]).slice(0, 2).join("");
-    set("teamGrid", TEAM.map((m) => `<article class="member" data-tilt><a class="member__ln" href="#" aria-label="LinkedIn">${svg(G.ln)}</a><span class="member__av" style="background:linear-gradient(140deg,${m[3]},#8b5cf6)">${initials(m[0])}</span><b>${m[0]}</b><div class="member__role">${m[1]}</div><div class="member__tags">${m[2].map((t) => `<span>${t}</span>`).join("")}</div></article>`).join(""));
+    const TEAM = RC.team || RD.team || [];
+    const initials = (n) => (n || "").split(" ").map((w) => w[0]).slice(0, 2).join("");
+    set("teamGrid", TEAM.map((m) => `<article class="member" data-tilt><a class="member__ln" href="${m.linkedin || "#"}" aria-label="LinkedIn">${svg(G.ln)}</a><span class="member__av" style="${m.photo ? `background:url('${m.photo}') center/cover` : `background:linear-gradient(140deg,${m.color || "#5b8bff"},#8b5cf6)`}">${m.photo ? "" : initials(m.name)}</span><b>${m.name}</b><div class="member__role">${m.role}</div><div class="member__tags">${(m.tags || []).map((t) => `<span>${t}</span>`).join("")}</div></article>`).join(""));
 
     /* ---- BLOG ---- */
-    const BLOG = [
-      ["Why your website speed is quietly costing you sales", "Web", "5 min"], ["Building WhatsApp agents that actually convert", "AI", "7 min"], ["The 2026 playbook for performance marketing", "Marketing", "6 min"],
-      ["Design systems for fast-moving teams", "Design", "4 min"], ["React Native vs Flutter in 2026", "Apps", "8 min"], ["Branding that survives a redesign", "Branding", "5 min"],
-    ];
-    set("blogGrid", BLOG.map((b, i) => `<article class="post"><div class="post__cover" style="--g:${GRAD[i % GRAD.length]}"><span>${b[1]}</span></div><div class="post__body"><b>${b[0]}</b><div class="post__meta"><span>${b[2]} read</span><span>·</span><span>Ramfluence</span></div></div></article>`).join(""));
+    const BLOG = RC.blog || RD.blog || [];
+    set("blogGrid", BLOG.map((b, i) => `<article class="post"><div class="post__cover" style="--g:${b.image ? `url('${b.image}') center/cover` : GRAD[i % GRAD.length]}"><span>${b.category}</span></div><div class="post__body"><b>${b.title}</b><div class="post__meta"><span>${b.read} read</span><span>·</span><span>Ramfluence</span></div></div></article>`).join(""));
 
     /* ---- FAQ ---- */
-    const FAQ = [
-      ["How long does a typical project take?", "Landing pages ship in ~2 weeks; full websites and apps typically take 4–10 weeks depending on scope. You'll get a clear timeline before we start."],
-      ["Do you work with startups and enterprises?", "Both. Our packages scale from a first landing page to multi-region apps with dedicated teams and SLAs."],
-      ["Can you handle design, development and marketing together?", "Yes — that's the whole point. One integrated team means faster launches and no handoff gaps."],
-      ["Do you build on the WhatsApp Business API?", "We're set up for the official WhatsApp Business API — broadcasts, automations and chatbots, fully compliant."],
-      ["How does pricing work?", "Fixed-scope projects or monthly retainers. Start with a free audit and we'll recommend the right fit."],
-      ["Where is your team based?", "Remote-first, with people and clients across Mumbai, Dubai, Singapore and London."],
-    ];
-    const faqList = set("faqList", FAQ.map((f) => `<div class="faq__item"><button class="faq__q">${f[0]}<span class="faq__ico" aria-hidden="true"></span></button><div class="faq__a"><p>${f[1]}</p></div></div>`).join(""));
+    const FAQ = RC.faq || RD.faq || [];
+    const faqList = set("faqList", FAQ.map((f) => `<div class="faq__item"><button class="faq__q">${f.q}<span class="faq__ico" aria-hidden="true"></span></button><div class="faq__a"><p>${f.a}</p></div></div>`).join(""));
     if (faqList) $$(".faq__q", faqList).forEach((q) => q.addEventListener("click", () => {
       const item = q.parentElement, a = $(".faq__a", item), open = item.classList.contains("is-open");
       $$(".faq__item", faqList).forEach((it) => { it.classList.remove("is-open"); $(".faq__a", it).style.maxHeight = null; });
@@ -977,7 +970,10 @@ rf.messages.<span class="tok-fn">send</span>(
     if (cForm) cForm.addEventListener("submit", (e) => {
       e.preventDefault();
       if (!cForm.checkValidity()) { cForm.reportValidity(); return; }
+      const fd = new FormData(cForm);
+      const payload = { type: "contact", name: fd.get("name") || "", email: fd.get("email") || "", service: fd.get("service") || "", message: fd.get("message") || "", company: fd.get("company") || "" };
       cForm.querySelectorAll("input,textarea,select,button").forEach((x) => (x.disabled = true));
+      fetch("contact.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }).catch(() => {});
       const ok = $("#contactOk"); if (ok) ok.hidden = false;
     });
 
